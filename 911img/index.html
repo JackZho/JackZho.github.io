@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>机动车综合一体化监管平台</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background: #eef1f6;
+      color: #333;
+    }
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(90deg, #123c74, #1b5aa6);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+      padding: 0 12px;
+      padding-top: env(safe-area-inset-top);
+    }
+    .content {
+      padding: 12px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .report-card {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .08);
+    }
+    .report-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      -webkit-user-drag: none;
+    }
+    @media (max-width: 480px) {
+      .header { font-size: 16px; letter-spacing: 1px; height: 48px; }
+      .content { padding: 8px; }
+      .report-card { border-radius: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">机动车综合一体化监管平台</header>
+  <main class="content">
+    <div class="report-card">
+      <img src="3.png" alt="非道路移动柴油机械排气烟度检验报告" />
+    </div>
+  </main>
+</body>
+</html>
