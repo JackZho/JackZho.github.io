@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0613">
+  <title>给涵涵的一封信</title>
+  <meta name="description" content="有些话，想慢慢说给你听。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
+
+  <!-- 字体：霞鹜文楷 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 背景：星云 + 粒子 -->
+  <div class="bg-aurora" aria-hidden="true">
+    <span class="aurora aurora-1"></span>
+    <span class="aurora aurora-2"></span>
+    <span class="aurora aurora-3"></span>
+  </div>
+  <div id="particles-js" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- 顶部状态栏 -->
+  <header class="topbar">
+    <div class="progress-track"><i id="progressBar"></i></div>
+    <div class="topbar-row">
+      <span class="scene-index" id="sceneIndex">00 / 10</span>
+      <button class="music-btn" id="musicBtn" aria-label="播放或暂停背景音乐" aria-pressed="false">
+        <span class="music-note">♪</span>
+        <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="scenes">
+
+    <!-- 00 封面 -->
+    <section class="scene scene-cover active" data-scene="0">
+      <div class="scene-inner">
+        <p class="eyebrow">A LETTER FOR</p>
+        <h1 class="cover-name">涵涵</h1>
+        <p class="cover-sub">有一封小小的道歉信<br>想请你，亲手拆开</p>
+
+        <button class="seal" id="openLetter" aria-label="打开这封信">
+          <span class="seal-ring"></span>
+          <span class="seal-ring seal-ring-2"></span>
+          <span class="seal-core">♥</span>
+        </button>
+
+        <p class="seal-hint">轻触拆开 · 慢慢看 · 建议戴上耳机</p>
+      </div>
+    </section>
+
+    <!-- 01 对不起 -->
+    <section class="scene" data-scene="1">
+      <div class="scene-inner">
+        <div class="letter">
+          <p class="eyebrow">TO HANHAN</p>
+          <h1 class="huge">对不起</h1>
+          <p class="letter-line" id="typeLine"></p>
+          <p class="letter-line dim">这句话，我想认认真真地说给你听。</p>
+        </div>
+        <button class="btn-next" data-next>往下听我说 <span>↓</span></button>
+      </div>
+    </section>
+
+    <!-- 02 起因 -->
+    <section class="scene" data-scene="2">
+      <div class="scene-inner">
+        <div class="letter">
+          <p class="eyebrow">01 · 那天晚上</p>
+          <h2 class="h2">那会儿的我，<br>真的有点糟糕。</h2>
+          <p class="letter-line dim">没睡好，脑子昏昏沉沉的；<br>又让 AI 帮我改了大半天的论文大纲，<br>改得什么也不是。</p>
+          <p class="letter-line">情绪一下子就上头了，开始胡思乱想……</p>
+          <p class="letter-line accent-line">然后就，癫了。</p>
+
+          <div class="meme-wrap">
+            <div class="meme" id="meme" role="button" tabindex="0" aria-label="戳一下后悔的当事人">
+              <img src="assets/regret.png" alt="后悔的当事人">
+              <p class="meme-caption">别骂了，已经在反思了</p>
+            </div>
+            <p class="tiny-hint">（戳一下他）</p>
+          </div>
+        </div>
+        <button class="btn-next" data-next>这不是理由 <span>↓</span></button>
+      </div>
+    </section>
+
+    <!-- 03 删微信 -->
+    <section class="scene" data-scene="3">
+      <div class="scene-inner">
+        <div class="letter">
+          <p class="eyebrow">02 · 最后悔的事</p>
+          <h2 class="h2">就算不处了，<br>我也应该好好跟你说呀。</h2>
+          <p class="letter-line">而且，也没必要删微信呀。<br>整得跟干什么似的 [捂脸]</p>
+
+          <div class="chat" id="chat">
+            <div class="chat-bubble" id="chatBubble">你已删除好友「涵涵」</div>
+            <button class="undo-btn" id="undoBtn">撤回这个操作</button>
+          </div>
+
+          <p class="letter-line regret-line" id="afterUndo">对不起，我真的后悔了。</p>
+        </div>
+        <button class="btn-next" data-next>我接着说 <span>↓</span></button>
+      </div>
+    </section>
+
+    <!-- 04 踏实 -->
+    <section class="scene" data-scene="4">
+      <div class="scene-inner">
+        <div class="letter">
+          <p class="eyebrow">03 · 可是我好想你</p>
+          <h2 class="h2">跟你在一起的时候，<br>我心里特别踏实。</h2>
+          <p class="letter-line dim">每天都很有盼头，尤其是等你晚上放学回来的时候。</p>
+
+          <div class="chips">
+            <span class="chip">🌙 等你放学</span>
+            <span class="chip">💬 一起唠嗑</span>
+            <span class="chip">🎮 一起打游戏</span>
+            <span class="chip">🎬 一起看电影</span>
+          </div>
+
+          <p class="letter-line">那会儿的感觉就是——</p>
+          <p class="letter-line accent-line big-line">我不是一个人活着，<br>因为有你陪我。</p>
+        </div>
+        <button class="btn-next" data-next>直到昨天晚上 <span>↓</span></button>
+      </div>
+    </section>
+
+    <!-- 05 空屋子 -->
+    <section class="scene scene-room" data-scene="5">
+      <div class="scene-inner">
+        <p class="eyebrow">04 · 昨天晚上</p>
+        <h2 class="h2">你走之后，<br>我突然有一种苍白的感觉。</h2>
+
+        <div class="room" id="room" role="button" tabindex="0" aria-label="点亮这间屋子">
+          <div class="room-light"></div>
+          <div class="room-window"><i></i><i></i></div>
+          <div class="room-floor"></div>
+          <div class="room-person"><span></span></div>
+          <div class="room-dust"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <p class="tiny-hint pulse-hint" id="roomHint">轻轻点一下这间屋子</p>
+
+        <div class="room-copy">
+          <p class="letter-line">好像我在一间特别大的屋子里。<br>特别大，可是里面什么都没有。</p>
+          <p class="letter-line after-lit" id="roomAfter">只有我一个人。<br>做什么，好像都没有了意义。</p>
+        </div>
+
+        <button class="btn-next is-hidden" id="roomNext" data-next>后来我想明白了 <span>↓</span></button>
+      </div>
+    </section>
+
+    <!-- 06 两个人的事 -->
+    <section class="scene" data-scene="6">
+      <div class="scene-inner">
+        <div class="pair-hearts" aria-hidden="true">
+          <span>♥</span><i></i><span>♥</span>
+        </div>
+        <div class="letter">
+          <p class="eyebrow">05 · 我想明白了</p>
+          <h2 class="h2">处对象不是一个人的事儿，<br>是我们两个人的事儿。</h2>
+          <p class="letter-line dim">不是非要跟别的情侣一样，<br>互相叫几声宝宝、打打视频，<br>才叫处对象。</p>
+          <p class="letter-line accent-line">最好的状态，是两个人在一起，<br>怎么舒服怎么来。</p>
+        </div>
+        <button class="btn-next" data-next>关于见面 <span>↓</span></button>
+      </div>
+    </section>
+
+    <!-- 07 见面 -->
+    <section class="scene" data-scene="7">
+      <div class="scene-inner">
+        <div class="door-scene">
+          <div class="door"><span class="door-knob"></span></div>
+          <div class="waiting-one">
+            <span class="flower" id="flower" role="button" tabindex="0" aria-label="送一朵花">🌷</span>
+            <span class="waiting-body"></span>
+          </div>
+          <div class="door-glow"></div>
+        </div>
+        <div class="letter">
+          <p class="eyebrow">06 · 关于见面</p>
+          <h2 class="h2">你说你还没准备好，<br>那我就先不去找你。</h2>
+          <p class="letter-line dim">虽然……我真的很想见你。</p>
+          <p class="letter-line">等你什么时候觉得不别扭了，<br>准备好了，我再去找你。</p>
+          <p class="tiny-hint" id="flowerHint">（点一下那朵花，我先放在门口）</p>
+        </div>
+        <button class="btn-next" data-next>还有一件事 <span>↓</span></button>
+      </div>
+    </section>
+
+    <!-- 08 马可波罗 -->
+    <section class="scene scene-game" data-scene="8">
+      <div class="scene-inner">
+        <div class="letter">
+          <p class="eyebrow">07 · 马可波罗</p>
+          <h2 class="h2">昨天打王者，<br>我玩马可波罗，太怂了。</h2>
+          <p class="letter-line dim">前怕虎后怕狼，怕这怕那的。</p>
+
+          <div class="game-card" id="gameCard">
+            <div class="game-head">
+              <span>王者峡谷 · 昨晚</span>
+              <span class="game-tag">败方 MVP</span>
+            </div>
+            <div class="game-stats">
+              <div class="game-stat"><b id="courageNum">0</b><span>勇气</span></div>
+              <div class="game-stat"><b>∞</b><span>胡思乱想</span></div>
+              <div class="game-stat"><b>1</b><span>想赢的心</span></div>
+            </div>
+            <button class="ult-btn" id="ultBtn">按一下 · 开大</button>
+            <p class="ult-text" id="ultText">这一次，我不怂了。</p>
+          </div>
+
+          <div class="after-ult" id="afterUlt">
+            <p class="letter-line">距离远、年龄差……<br>我昨天居然说这种话，真傻。</p>
+            <p class="letter-line">我不想再因为害怕，就先把自己劝退。</p>
+          </div>
+        </div>
+        <button class="btn-next is-hidden" id="ultNext" data-next>我想通了 <span>↓</span></button>
+      </div>
+    </section>
+
+    <!-- 09 我想试试 -->
+    <section class="scene" data-scene="9">
+      <div class="scene-inner">
+        <div class="letter">
+          <p class="eyebrow">08 · 我想通了</p>
+          <h2 class="h2">就算到最后，<br>因为种种原因，<br>我们没能在一起。</h2>
+          <p class="letter-line accent-line big-line">我也想试试。</p>
+          <p class="letter-line dim">至少以后想起来，不会后悔自己<br>因为害怕，而直接放弃。</p>
+          <p class="letter-line">如果你还愿意，<br>我们继续；重新开始，也可以。</p>
+        </div>
+        <button class="btn-next" data-next>那……你呢？ <span>↓</span></button>
+      </div>
+    </section>
+
+    <!-- 10 问题 -->
+    <section class="scene scene-ask" data-scene="10">
+      <div class="scene-inner">
+        <p class="eyebrow">09 · 所以</p>
+        <h2 class="h2 ask-q">你还生气吗？</h2>
+        <p class="ask-big">你还愿意吗？</p>
+        <div class="ask-buttons">
+          <button class="btn-ghost" id="angryBtn">我还生气</button>
+          <button class="btn-yes" id="yesBtn">我愿意 <span>♥</span></button>
+        </div>
+        <p class="tiny-hint">（点哪个都可以，我都接着）</p>
+        <div class="love-toast" id="toast"></div>
+      </div>
+    </section>
+
+    <!-- 11 结尾 -->
+    <section class="scene scene-final" data-scene="11">
+      <div class="scene-inner">
+        <p class="eyebrow">— THE END —</p>
+        <h1 class="final-title">谢谢你，<br>涵涵。</h1>
+        <p class="letter-line">那我们就，慢慢来。</p>
+        <p class="letter-line dim">不着急，我等你。</p>
+
+        <div class="cat-wrap">
+          <img src="assets/cat.png" alt="趴着的小猫" id="cat" role="button" tabindex="0" aria-label="戳一下小猫">
+          <p class="tiny-hint">（戳一下小猫）</p>
+        </div>
+
+        <p class="sign">—— 一个傻傻的虎犊子</p>
+        <p class="sign dim">写于一个没睡好的夜晚</p>
+        <button class="btn-ghost replay" id="replayBtn">再看一遍</button>
+      </div>
+    </section>
+
+  </main>
+
+  <button class="scroll-cue" id="scrollCue" aria-label="向下滑动继续">↓</button>
+
+  <!-- 第三方库 -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script>
+    // jQuery 的国内备用源，防止 CDN 抽风导致整页交互失效
+    window.jQuery || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"><\/script>');
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
