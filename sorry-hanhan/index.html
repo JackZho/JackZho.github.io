@@ -3,15 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- 安全策略：只允许加载本站（同源）的脚本、样式、字体和图片，阻断任何第三方/CDN 脚本执行 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0a0613">
   <title>给涵涵的一封信</title>
   <meta name="description" content="有些话，想慢慢说给你听。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
 
-  <!-- 字体：霞鹜文楷 -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
-  <!-- Bootstrap 5 -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- 字体：霞鹜文楷（已本地化，无任何外链） -->
+  <link rel="stylesheet" href="assets/fonts/lxgw-wenkai.css">
+  <!-- Bootstrap 5（已本地化） -->
+  <link rel="stylesheet" href="assets/vendor/bootstrap-5.3.3.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -277,15 +280,11 @@
 
   <button class="scroll-cue" id="scrollCue" aria-label="向下滑动继续">↓</button>
 
-  <!-- 第三方库 -->
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
-  <script>
-    // jQuery 的国内备用源，防止 CDN 抽风导致整页交互失效
-    window.jQuery || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"><\/script>');
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- 第三方库（全部本地化，页面不再请求任何外部域名） -->
+  <script src="assets/vendor/jquery-3.7.1.min.js"></script>
+  <script src="assets/vendor/gsap-3.12.5.min.js"></script>
+  <script src="assets/vendor/particles-2.0.0.min.js"></script>
+  <script src="assets/vendor/confetti-1.9.3.min.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
