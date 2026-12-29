@@ -1,0 +1,75 @@
+/* Self-contained A4 print layout. Measurements target 96 CSS px/in. */
+:root{--ink:#122e40;--dark:#0a293d;--dim:#506773;--line:#c6d1d1;--mid:#93a8ad;--teal:#00796e;--mint:#a8e0cc;--amber:#dc722e;--gold:#ffb467;--pale:#e8f2ee;--paper:#fdfcf7}
+*{box-sizing:border-box}
+html{background:#d6dfde}
+body{margin:0;color:var(--ink);font:15px/1.78 "Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-numeric:tabular-nums}
+.page{width:210mm;height:296.8mm;background:var(--paper);margin:20px auto;position:relative;page-break-after:always}
+.page:last-child{page-break-after:auto}
+header,footer{position:absolute;left:55px;right:55px;display:flex;align-items:center;justify-content:space-between}
+header{top:32px;padding-bottom:10px;border-bottom:1px solid var(--ink);font-size:13px;letter-spacing:1.5px}
+header b{color:var(--ink);font-size:14px}
+header span,footer span{font-family:"Consolas",monospace;letter-spacing:1px}
+footer{bottom:27px;padding-top:9px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+footer b{font-size:15px;color:var(--ink)}
+main{position:absolute;left:55px;right:55px;top:93px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:30px;line-height:1.36;font-weight:700;letter-spacing:.15px;margin:0 0 13px}
+h2{margin:22px 0 7px;font-size:18px;line-height:1.55;letter-spacing:.2px}
+h3{margin:0 0 5px;font-size:15px}
+p{margin:6px 0}
+b{color:var(--teal)}
+.lead{font-size:16px;line-height:1.85;color:#365461;margin:0 0 23px}
+.label{font:bold 12.8px/1.5 Consolas,monospace;color:var(--teal);letter-spacing:1.2px;margin:0 0 10px}
+figcaption{margin:17px 0 9px;font-size:15px;font-weight:bold}
+figcaption small{float:right;color:var(--dim);font-weight:normal;font-size:12px;line-height:26px}
+figcaption i{font:normal bold 14px Consolas;color:var(--teal);margin-right:12px}
+.note{font-size:13px;color:var(--dim);line-height:1.67;margin-top:8px}
+.call{border-left:4px solid var(--teal);padding:11px 17px;margin-top:18px;background:var(--pale);font-size:14.5px;line-height:1.8}
+.call b{margin-right:9px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:18px}
+.duo section{border-top:2px solid var(--ink);padding-top:12px;font-size:14px;line-height:1.8}
+.duo h3{font-size:16px}
+table{border-collapse:collapse;width:100%;font-family:"Arial","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.45}
+th,td{padding:7px 6px;text-align:right;border-bottom:1px solid #d8dede;vertical-align:middle}
+th{text-align:right;background:#e7edec;color:#365461;font-size:13px;border-top:1px solid var(--mid)}
+td:first-child,th:first-child{text-align:left;padding-left:10px}
+td:last-child,th:last-child{padding-right:10px}
+tr:last-child td{border-bottom:1px solid var(--mid)}
+tr.active td{background:#e0f0e9;font-weight:bold;color:#005f56}
+.left td,.left th{text-align:left;padding:9px 10px}
+.left td:first-child{white-space:nowrap;color:var(--teal);font-weight:bold}
+.compact td,.compact th{padding-top:5px;padding-bottom:5px}
+.tight td,.tight th{padding-top:4px;padding-bottom:4px}
+.stats{display:flex;gap:14px;justify-content:space-between;margin:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
+.stats div{flex:1;display:flex;flex-direction:column;gap:4px;color:var(--dim);font-size:13px}
+.stats strong{color:var(--teal);font:bold 29px/1.25 Arial}
+.stats small{font:normal 12px "Microsoft YaHei";padding-left:3px;color:var(--dim)}
+svg{display:block;width:100%;overflow:visible;font-family:Arial,"Microsoft YaHei",sans-serif}
+.formula{font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;color:var(--teal);font-weight:bold}
+.dark{color:var(--paper);background:var(--dark)}
+.dark header,.dark footer{border-color:#55717c;color:#bed4d7}
+.dark b,.dark strong{color:var(--mint)}
+.dark header b{color:white}
+.dark main{top:111px}
+.dark .label{color:var(--gold);font-size:14px;letter-spacing:2px}
+.dark h1{font-size:75px;letter-spacing:6px;line-height:1.28;margin:18px 0 5px}
+.dark h2{font-size:26px;font-weight:400;letter-spacing:.75px;margin:10px 0 18px;color:#f9f8ee}
+.dark .stats{border-color:#54707a;margin:14px 0 13px;padding:18px 0}
+.dark .stats div,.dark small,.dark .note{color:#c5d8d8}
+.dark .stats strong{font-size:34px}
+.dark .note{font-size:14px}
+.dark .stamp{position:absolute;top:56px;right:0;text-align:right;font:14px/1.6 Consolas;letter-spacing:1px;color:var(--mint)}
+code{font:14px Consolas,"Microsoft YaHei",monospace}
+pre{padding:11px 17px;background:var(--dark);color:#e2ede9;line-height:1.7;margin:11px 0}
+@page{size:A4 portrait;margin:0}
+@media print{html{background:#fff}body{padding:0}.page{margin:0;box-shadow:none}}
+.page:not(:first-child) main{line-height:1.6}
+th,td{padding:5px 5px}
+.lead{line-height:1.6;margin-bottom:15px}
+h2{margin-top:15px}
+.call,.duo section{line-height:1.6}
+.page:is(:nth-child(6),:nth-child(9)) table{font-size:12px;line-height:1.25}
+.page:is(:nth-child(6),:nth-child(9)) :is(th,td){padding:2px 3px}
+.page:is(:nth-child(6),:nth-child(9)) figcaption{margin:9px 0 5px}
+.page:is(:nth-child(7),:nth-child(8),:nth-child(9),:nth-child(10),:nth-child(12),:nth-child(16)) main{zoom:.91;top:102px;left:60px;right:60px}
+.page:nth-child(6) main{zoom:.80;top:116px;left:69px;right:69px}

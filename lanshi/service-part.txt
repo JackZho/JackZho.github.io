@@ -1,0 +1,83 @@
+function records(){
+  const months=group(archive.map(r=>({...r,月:r.下单.slice(0,7)})),'月');
+  frame('按下单日期查看清洗后的订单。3 — 7 月积累训练与校准历史，8 — 10 月逐月回测。',`
+    <section class="panel">${titled('数据覆盖','全期 '+num(archive.length)+' 单 · 其中 '+num(data.length)+' 单进入正式回测')}
+    <div class="monthGrid">${months.map(([key,rows])=>`<button data-period="${key}"><small>${+key.slice(5)} 月 · ${key<'2026-08'?'历史':'回测'}</small><b>${rows.length}</b>${bar(rows.length/Math.max(...months.map(m=>m[1].length)),key<'2026-08'?slate:teal)}</button>`).join('')}</div></section>
+    <section class="panel">${titled('历史明细','实际耗时按分钟计。早期订单不展示事后补算的预测分数。','<button id="allHistory">查看全部</button>')}
+    <div id="historyRows"></div></section>`,false);
+  let period='',index=0;
+  function show(){
+    const rows=archive.filter(r=>r.下单.startsWith(period));
+    const start=index*15;
+    all('[data-period]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.period===period));
+    $('historyRows').innerHTML=table('下单时间 品牌 区域 地址 网点 取件时间 耗时',rows.slice(start,start+15).map(r=>['',[r.下单,r.品牌,r.区,r.地址,r.网点,r.揽件,fmt(r.耗时)]]))+
+      `<div class="paneltop"><small>${period||'全期'} · ${start+1} — ${Math.min(rows.length,start+15)} / ${rows.length}</small><div><button id="histPrev" ${index?'':'disabled'}>上一页</button> <button id="histNext" ${start+15>=rows.length?'disabled':''}>下一页</button></div></div>`;
+    $('histPrev').onclick=()=>{index--;show()};
+    $('histNext').onclick=()=>{index++;show()};
+  }
+  all('[data-period],#allHistory').forEach(b=>b.onclick=()=>{period=b.dataset.period||'';index=0;show()});
+  show();
+}
+
+function service(){
+  if(!online){
+    frame('本地文件可查看历史和回测。实时计算需要连接本机预测服务。',`
+      <section class="panel">${titled('启动本机模型','双击项目目录中的「启动揽时.cmd」，浏览器将自动打开预测页。')}
+      <a href="http://127.0.0.1:8765/#service">服务已启动，进入预测页 →</a></section>`,false);
+    return;
+  }
+  const opts=(rows,key)=>[...new Set(rows.map(x=>x[key]))].sort().map(k=>[k,k]);
+  const sample=data[0];
+  const now=new Date();
+  const today=[now.getFullYear(),pad(now.getMonth()+1),pad(now.getDate())].join('-');
+  frame('输入下单信息，由本机 Python 模型计算预计上门时间。',`
+    <section class="panel">${titled('订单信息','地址与区域联动。未知地址可按区域预测，派单后的网点和快递员不参与计算。')}
+    <form id="svForm" class="input">
+      <label>品牌${sel('svBrand',opts(archive,'品牌'),sample.品牌)}</label>
+      <label>区域${sel('svDistrict',opts(archive,'区'),sample.区)}</label>
+      <label>地址编号<select id="svAddr"></select></label>
+      <label>下单日期<input id="svDate" type="date" value="${today}" required></label>
+      <label>下单时刻<input id="svHour" type="time" value="${pad(now.getHours())}:${pad(now.getMinutes())}" required></label>
+      <button class="primary" disabled>生成预计上门时段 ${icon('arrow')}</button>
+    </form><p class="guide" id="svRange">正在连接本机模型…</p></section>
+    <section class="result" id="svResult" aria-live="polite"></section>
+    <section class="panel">${titled('数据与预测范围','回测月份筛选不会限制此处的下单日期。')}
+    <p class="guide">树模型按月冻结，历史池只使用下单前天及更早完成的订单。首月仅使用相似历史。6 月起按历史误差校准窗口，窗口供参考。地址编号仅在本机映射，请勿输入个人信息。</p></section>`,false);
+  const form=$('svForm'), result=$('svResult'),button=form.querySelector('button');
+  let version=0;
+  function linkAddress(value){
+    const options=opts(archive.filter(x=>x.区===$('svDistrict').value),'地址');
+    $('svAddr').replaceChildren(new Option('新地址 / 未知',''),...options.map(([k])=>new Option(k,k)));
+    $('svAddr').value=value;
+  }
+  linkAddress(sample.地址);
+  $('svDistrict').onchange=()=>linkAddress('');
+  form.oninput=()=>{version++;result.textContent='信息已修改，请重新生成预测。'};
+  async function estimate(){
+    const id=++version;
+    const order={品牌编号:$('svBrand').value,区域编号:$('svDistrict').value,地址编号:$('svAddr').value,t:$('svDate').value+' '+$('svHour').value};
+    result.textContent='正在计算历史权重与预计时段…';
+    try{
+      const response=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(order)});
+      const r=await response.json();
+      if(id!==version)return;
+      if(!response.ok){result.textContent=r.error||'预测失败';return}
+      result.innerHTML=`<div class="ticket"><small class="label">预计上门时刻 · ${esc(order.品牌编号)} / ${esc(order.地址编号||'新地址')}</small>
+        <strong>${esc(r.预计上门时刻)}</strong><p>预计等待　${duration(r.预计等待分钟)}（${fmt(r.预计等待分钟)} 分钟）<br>预计时段　${r.预计窗口.map(esc).join(' 至 ')}</p>
+        <small>${esc(r.模型)} · ${r.已校准?'历史误差校准':'未校准 · 仅供探索'}${r.外推?' · 超出数据范围，使用历史外推':''}</small></div>
+        <div class="panel">${titled('预测依据','模型快照 · '+esc(r.模型快照||'暂无上月历史'))}
+        <p>历史截止　${esc(r.历史截止)} 00:00 前<br>已完成　${r.历史样本} 单　同址参照　${r.历史同址样本} 条<br>相似中位　${fmt(r.相似中位分钟)} 分钟</p>
+        <small>主要贡献（分钟）</small><p>${esc(r.主要贡献)}</p></div>`;
+    }catch{if(id===version)result.textContent='本机服务未响应，请重新启动揽时后再试。'}
+  }
+  form.onsubmit=e=>{e.preventDefault();estimate()};
+  fetch('/health').then(r=>r.json()).then(info=>{
+    if(!form.isConnected)return;
+    if(!info.ok||!info.first)throw Error();
+    $('svDate').min=info.first;
+    if(today<info.first)$('svDate').value=info.last;
+    $('svRange').textContent='可预测日期从 '+info.first+' 起 · 历史取件数据截至 '+info.last+' · 此后为外推';
+    button.disabled=false;
+    estimate();
+  }).catch(()=>{if(form.isConnected)$('svRange').textContent='连接失败，请使用「启动揽时.cmd」打开看板。'});
+}
