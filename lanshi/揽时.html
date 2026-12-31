@@ -167,13 +167,167 @@ body{background:#f5f5f1}aside{overflow:auto;background:#122e35}.brand{margin:18p
 #updateStudy summary,#riskImpact summary{cursor:pointer;line-height:1.7;color:var(--ink);font-weight:600}
 @media(min-width:651px){aside{overflow-y:auto;scrollbar-width:thin}aside .local{position:static;margin-top:12px}nav{flex-shrink:0}}
 @media(max-width:650px){#riskDesk .bar{display:block}#riskDesk label{display:block;margin-top:10px}}
+
+/* Five primary tasks, with related tools scoped to the current task. */
+body{background:#f5f6f3;color:#153337}
+#workspace{margin:0}
+#workspace>header{display:none}
+body>aside{position:relative;inset:auto;display:flex;flex-direction:row;align-items:center;gap:clamp(20px,3vw,52px);height:70px;width:100%;overflow:visible;background:#112f35;padding:0 max(3.4vw,calc((100% - 1260px)/2));z-index:3}
+aside .brand{margin:0;gap:9px;white-space:nowrap;font-size:23px}
+.brand svg{width:32px}
+.brand span{display:inline}
+aside nav{display:flex;align-self:stretch;gap:clamp(3px,1.15vw,22px)}
+aside nav button{flex-direction:row;min-width:0;width:auto;height:100%;gap:9px;margin:0;padding:0 13px;border-radius:0;font-size:15px;color:#bdd2d2}
+aside nav button.active{color:white;box-shadow:inset 0 -3px #efae55;background:#1c4146}
+aside nav button:hover{background:#1c4146}
+aside nav .icon{width:18px;height:18px}
+body>aside .local{display:block;margin:0 0 0 auto;padding:0;border:0;white-space:nowrap;color:#bad3d2;font-size:12px}
+.local small{display:none}
+aside .tools{font-size:13px;gap:18px;white-space:nowrap}
+aside .tools button{padding:3px;color:#c2d4d5;background:transparent;border:0}
+aside .tools a:hover{color:#ffd390}
+main,footer{width:93.2%;padding:0;max-width:1260px;margin:auto}
+main{padding-top:24px}
+footer{margin:24px auto;padding:14px 0}
+.head{gap:12px;margin-bottom:18px}
+.sectionTitle{display:flex;align-items:center;gap:16px;flex-wrap:wrap;max-width:100%}
+.sectionTitle h1{font-size:24px;color:#153738;letter-spacing:1px}
+.sectionTitle #backView{font-size:21px;min-height:31px;background:transparent;padding:1px 3px}
+.subnav{display:flex;align-items:center;gap:clamp(10px,1.3vw,23px);padding-left:20px;border-left:1px solid #ccd8d5}
+.subnav button{padding:2px 0;border:0;min-height:28px;background:transparent;border-radius:0;color:#576d70;font-size:14px}
+.subnav button[aria-pressed=true]{box-shadow:0 2px #117969;color:#006756;font-weight:600}
+.stack{gap:15px}
+.stack>.panel,.stack>.stats,.dispatch>.panel,.fold{border:1px solid #dce5e2;border-radius:9px}
+.stack>.panel,.dispatch>.panel{padding:20px 24px}
+.panel h2,.input h2{font-size:17px}
+.panel .paneltop{margin-bottom:12px}
+.head .switch{background:white}
+.fold{background:white;overflow:hidden;min-width:0}
+.fold>summary{padding:14px 22px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none}
+.fold>summary::after{content:'＋';color:#057769;font-size:17px}
+.fold[open]>summary::after{content:'−'}
+.fold[open]>summary{background:#e9f2ef}
+.fold>.panel{border:0}
+.fold>.two{margin:15px}
+#orderPlots[hidden]{display:none}
+#togglePlot{margin-left:auto}
+#questionPanel{background:#e7f0ec;border-left:3px solid #128174;border-radius:0 6px 6px 0;padding:10px 16px}
+#questionPanel summary span{font-size:13px}
+.dispatch{gap:16px;grid-template-columns:minmax(0,.94fr) minmax(0,1.11fr)}
+#svForm{gap:10px}
+#svForm .pair{gap:16px}
+#svForm label{font-size:13px;color:#496465;gap:4px}
+#svForm :is(select,input){color:#143b40;font-size:14px;height:38px;background:#fafbfa}
+#svForm button.primary{height:41px;margin-top:4px}
+#svForm small{text-align:center;color:#617474}
+#svResult{border-radius:9px;border-top:0;background:#103e41;position:relative;overflow:hidden;display:flex;align-items:center;padding:26px clamp(23px,3.4vw,52px)}
+#svResult::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:#efad57}
+#svResult .ticket{width:100%}
+#svResult .ticket .label{font-weight:600;font-size:14px}
+#svResult .ticket strong{font:500 clamp(38px,4.2vw,59px)/1.18 var(--num);margin:9px 0;letter-spacing:0}
+#svResult .window{font-size:19px;color:#e4efec}
+.etaFacts{display:flex;gap:15%;padding:16px 0 13px;margin-top:17px;border-top:1px dashed #ffffff47}
+.etaFacts span{display:grid;gap:3px;font-size:13px;color:#bed5d4}
+.etaFacts b{color:white;font-size:19px;font-weight:500}
+#svResult .checkAlert{margin-top:10px;background:transparent;color:#ffce83;border:0;padding:0;white-space:normal}
+#support{padding-block:1px}
+#support>details{margin:0;border:0}
+#support>details+details{border-top:1px solid var(--line)}
+#support>details>summary{font-size:15px;padding:15px 0}
+#support>details[open]{padding-bottom:16px}
+#support>details>button{margin-right:10px}
+.panel.prose p{line-height:1.8}
+#compare .timeRow{padding-block:7px}
+main[data-view="orders"] .stats .metric>svg{display:none}
+main[data-view="orders"] .stats .metric{padding-block:13px}
+main[data-view="orders"] .stats .metric strong{font-size:23px}
+@media(max-width:1100px){
+  body>aside{gap:18px;padding-inline:2.5%}
+  aside nav{gap:4px}
+  aside nav button{padding:0 9px;font-size:14px}
+  aside .tools{gap:9px}
+  #expand{display:none}
+  .head .sectionTitle{gap:12px}
+}
+@media(max-width:950px){
+  body>aside .local{display:none}
+  aside .tools{margin-left:auto}
+  aside nav button{padding-inline:6px}
+  aside nav .icon{display:none}
+}
+@media(max-width:760px){
+  body>aside{height:54px;gap:8px;padding-inline:4%}
+  body>aside .local{display:block;margin-left:auto}
+  aside .tools{margin-left:12px;font-size:12px}
+  .brand{display:flex;font-size:18px}
+  .brand svg{width:26px}
+  body>aside nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0;overflow:visible;gap:0;background:#112f35;box-shadow:0 -1px 8px #112f3510;padding-bottom:env(safe-area-inset-bottom)}
+  body>aside nav button{width:100%;height:62px;min-width:0;margin:0;flex-direction:column;gap:4px;font-size:12px;justify-content:center;padding:6px 0;border:0}
+  body>aside nav button.active{box-shadow:inset 0 2px #efae55}
+  aside nav .icon{display:block}
+  #workspace{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+  main{padding-top:15px}
+  .head{gap:11px;margin-bottom:13px}
+  .sectionTitle h1{font-size:20px}
+  .subnav{padding-left:10px;gap:13px}
+  .subnav button{font-size:13px}
+  main:is([data-view=home],[data-view=audit],[data-view=records],[data-view=factor],[data-view=lab]) .sectionTitle{width:100%}
+  main:is([data-view=home],[data-view=audit],[data-view=records],[data-view=factor],[data-view=lab]) .subnav{flex-basis:100%;gap:4px;justify-content:space-between;border:0;padding:0}
+  .dispatch{grid-template-columns:1fr}
+  .stack>.panel,.dispatch>.panel{padding:14px}
+  .stack{gap:12px}
+  #questionPanel summary span{display:inline;padding:0;font-size:12px}
+  .etaFacts{gap:10%}
+  #svForm .pair{gap:10px}
+  #svResult .window{font-size:16px}
+  .fold>summary{padding:12px 14px}
+  .fold>.two{margin:8px}
+  .stack .filters label{min-width:0}
+  .stack .filters select{min-width:0}
+}
+@media(max-width:370px){
+  body>aside .local{display:none}
+  aside .tools{margin-left:auto}
+  .subnav button{font-size:12px}
+  .head .sectionTitle{gap:7px}
+  .subnav{gap:8px}
+  #questionPanel summary span{display:none}
+}
+
+.appendix{background:white;border:1px solid #dce5e2;border-radius:9px;overflow:hidden}
+.appendix>.fold{border:none;border-radius:0}
+.appendix>.fold+.fold{border-top:1px solid #e1e8e6}
+.appendix>.fold>summary:hover{background:#f2f8f6}
+#orderPlots{margin:15px 0}
+#orderPlots>.panel{background:#f9fbfa;box-shadow:none}
+#togglePlot{font-size:14px;padding:5px 10px;background:#eaf5f1;border-radius:5px}
+@media(max-width:760px){
+  .stack #filters,.stack #filters .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px}
+  #filters #more{grid-column:1/3;grid-row:3;align-self:center}
+  #filters #more[open]{grid-column:1/-1;grid-row:4}
+  #filters #clear{grid-column:3;grid-row:3}
+  #filters #cancelPair{grid-column:1/3;grid-row:3}
+  #filters:has(#cancelPair) #more{grid-column:1/-1;grid-row:4}
+  #filters select{padding:6px 3px;font-size:13px}
+  main[data-view=orders] .paneltop>div:first-child{width:100%}
+  #togglePlot{margin:0}
+  #orders th,#orders td{padding:10px 9px}
+  #orderPlots>.panel{padding:11px}
+  .appendix>.fold>summary{font-size:14px}
+  .fold .panel{padding:14px}
+  .subnav{max-width:100%}
+  #filters #more .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+#coldReview{max-width:100%;white-space:normal}
+main[data-view=audit] .paneltop>div{min-width:0}
 </style></head>
 <body>
 <aside>
 <div class="brand"><svg viewBox="0 0 44 46" width="40" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5"><path stroke="#ffb358" d="M5 14 22 4l17 10-17 10zM22 24v17M5 14v7m34-7v16L22 41 7 32"/><path stroke="#fff" d="M1 27h11m-2-7h3M14 10l16 9"/></svg><span>揽时</span></div>
 <nav id="nav"></nav><div class="local"><span id="mode"></span><small>竞赛专用 · 本地数据</small></div>
-</aside>
-<div id="workspace"><header><div id="crumb"></div><div class="tools"><a href="#manual" id="report">项目报告</a><button id="expand" title="切换全屏" aria-label="切换全屏"></button></div></header>
+<div class="tools"><a href="#manual" id="report">使用说明</a><button id="expand" title="切换全屏" aria-label="切换全屏"></button></div></aside>
+<div id="workspace"><header><div id="crumb"></div></header>
 <main id="main"></main><footer>揽时 &nbsp; / &nbsp; 上门揽件时效分析 <span>2026 年 3 — 10 月 · 8 月起逐月回测</span></footer></div>
 <dialog id="drawer"></dialog><div id="tip" hidden></div>
 <template id="city"><svg aria-hidden="true" viewBox="0 0 620 208" width="620" height="208">
@@ -259,7 +413,7 @@ function governance(){
  <p>核对十列源字段，发现缺失 ${audit.缺失} 格。下表按处理顺序列出每一步移除的记录，避免重复计数。</p>
  ${cleaningLedger()}
  <p>3—5 月积累历史，6—7 月可作开发验证，8—10 月逐月回测。树只学习月初前已完成的订单，局部历史只到前天。允许同址历史复用，另看新址表现。研发已查看回测结果。</p></section>
- <section class="panel prose">${titled('同一地址，什么时候可以用作历史？','选择一个回测月，对照月初训练和逐单检索的时间边界。',sel('auditMonth',['08','09','10'].map(x=>['2026-'+x,Number(x)+' 月']),'2026-09','审计月份'))}
+ <section class="panel prose">${titled('同址历史的可用时间','选择一个回测月，对照月初训练和逐单检索的时间边界。',sel('auditMonth',['08','09','10'].map(x=>['2026-'+x,Number(x)+' 月']),'2026-09','审计月份'))}
  <div id="auditSplit" aria-live="polite"></div></section>
  <section class="panel prose"><h2>逐项复核</h2>${blocks}</section>`,false)
  $('auditMonth').onchange=showCutoff;
@@ -317,9 +471,9 @@ function service(){
  <div class="pair"><label>区内地址<select id="svAddr"></select></label>
  <label>跨区查编号<input id="lookup" placeholder="如 A023" maxlength="5" autocomplete="off" spellcheck="false"></label></div>
  <div class="pair"><label>下单日期<input type="date" id="svDate" value="2026-10-20" min="2026-03-17" max="2261-12-31" required></label><label>下单时刻<input type="time" id="svHour" value="16:30" required></label></div>
- <label>告知窗口<select id="windowMode"><option value="base">标准 · 统一校准</option><option value="split">分侧校准 · 减少晚于上界</option></select></label>
- <button class="primary">预计什么时候上门？ ${icon('arrow')}</button>
- <small>输入完整编号自动定位区域。新地址请选择“仅按区域”。请勿输入个人信息。</small></form>
+ <label>告知窗口<select id="windowMode"><option value="base">统一校准</option><option value="split">分侧校准</option></select></label>
+ <button class="primary">预测上门时间 ${icon('arrow')}</button>
+ <small>仅用编号。新地址选“仅按区域”。</small></form>
  <section id="svResult" class="result" aria-live="polite"></section></div>
  <section class="panel" id="compare"></section>
  <section class="panel prose" id="support"></section>`,false);
@@ -329,7 +483,7 @@ function service(){
  link();$('svAddr').value='A001';
  function run(){
   const day=$('svDate').value,h=$('svHour').value,brand=$('svBrand').value,zone=$('svDistrict').value,key=$('svAddr').value;
-  const comparing=$('carrierPanel')?.open;
+  const comparing=$('carrierPanel')?.open,why=$('reasons')?.open;
   $('compare').innerHTML='';$('support').innerHTML='';$('questionAnswer').textContent='';
   if($('lookup').value.trim() && $('lookup').value.trim().toUpperCase()!==key){
    $('svResult').textContent='请填写已有地址编号，如 A001。找不到编号时，清空输入框后可按区域估计。';return
@@ -347,12 +501,20 @@ function service(){
   $('svResult').innerHTML=`<div class="ticket"><small class="label">预计上门　/　${point.slice(0,5)===day.slice(5)?'当日':'跨日'}揽件</small>
   <strong>${point}</strong><div class="window">${time(x.lo)}　至　${time(x.hi)}</div>
   ${etaScale(day,h,x)}
-  ${delta.sensitive?`<div class="shiftAlert">相邻时刻试算差异较大。前后 5 分钟内的样本${delta.shifted?'给出了不同的上门日期':'预计上门时刻最多相差 '+delta.range+' 分钟'}，请先确认班次。</div>`:''}
-  <p>预计等待　${duration(x.下单)}<br>相似历史中位　${fmt(x.mid)} 分钟　·　树模型修正 ${sign(x.下单-x.mid)} 分钟</p>
-  <p>从前天及以前完成的 ${num(x.count)} 组记录中加权估计，${x.n?'同址有 '+x.n+' 组。':'未见同址履约，按已有区域与品牌信息估计。'}</p>
-  <small>${split?'分侧校准单独估计提前和晚到偏差，预计时刻保持不变。 ':''}${day>'2026-11-01'?incrementNotice(day):day<'2026-06'?'早期样本少，区间未经校准。':'窗口供预约参考，具体时间以揽件员联系为准。'}</small></div>`;
+  ${delta.sensitive?`<div class="shiftAlert">前后 5 分钟的试算${delta.shifted?'给出了不同的上门日期':'预计上门时刻最多相差 '+delta.range+' 分钟'}，请先确认班次。</div>`:''}
+  <div class="etaFacts"><span>预计等待<b>${duration(x.下单)}</b></span><span>同址历史<b>${x.n?x.n+" 组":"新地址"}</b></span></div>
+
+  <small>${split?'分侧校准 · ':''}${day>'2026-11-01'?incrementNotice(day):day<'2026-06'?'早期样本少，区间未经校准。':'以揽件员确认为准。'}</small></div>`;
   window.mountVersionCheck?.();
-  $('support').innerHTML=riskTicket(day,h,brand,zone,key,x.下单)+supportView(x,brand,day,zone,h,split)+carrierComparison(day,h,brand,zone,key,split);
+  const notice=riskTicket(day,h,brand,zone,key,x.下单);
+  $('support').innerHTML=carrierComparison(day,h,brand,zone,key,split)+
+    `<details id="reasons" ${why?'open':''}><summary>预测依据与风险提示</summary>${notice}<p>截至前天共 ${num(x.count)} 组参照。相似中位 ${fmt(x.mid)} 分钟，树模型修正 ${sign(x.下单-x.mid)} 分钟。</p>${supportView(x,brand,day,zone,h,split)}</details>`;
+  const threshold=experiment.alerts.thresholds[day.slice(0,7)]?.[1];
+  if(threshold!=null&&disagreement(day,h,brand,zone,key,x.下单)>threshold){
+    const alert=document.createElement('button');alert.className='checkAlert';alert.textContent='相似订单分歧较大，建议复核班次 →';
+    alert.onclick=()=>{$('reasons').open=true;$('reasons').scrollIntoView({block:'start'})};
+    $('svResult').querySelector('.ticket').appendChild(alert);
+  }
   if(comparing)$('carrierPanel').open=true;
   all('[data-use-brand]').forEach(b=>b.onclick=()=>{
     $('svBrand').value=b.dataset.useBrand;
@@ -363,7 +525,7 @@ function service(){
   const rows=times.map(t=>[t,score(t)]),start=t=>+t.slice(0,2)*60 + +t.slice(3);
   const max=Math.max(1440,Math.ceil(Math.max(...rows.map(([t,r])=>start(t)+r.hi))/720)*720);
   const pos=m=>100*m/max;
-  $('compare').innerHTML=titled('同一天，换个时间下单','点击一行切换。横条表示上门窗口，圆点表示预计时刻，虚线标记午夜。')+rows.map(([t,r])=>`<button class="timeRow ${t===h?'selected':''}" data-slot="${t}"><span>${t}</span><span class="line"><i style="left:${pos(start(t)+r.lo)}%;width:${pos(r.hi-r.lo)}%"></i><b style="left:${pos(start(t)+r.下单)}%"></b><em style="left:${pos(1440)}%"></em></span><span>${stamp(day,t,r.下单)}</span></button>`).join('')+
+  $('compare').innerHTML=titled('下单时间对比','横条为上门窗口，圆点为预计时刻，虚线为午夜。')+rows.map(([t,r])=>`<button class="timeRow ${t===h?'selected':''}" data-slot="${t}"><span>${t}</span><span class="line"><i style="left:${pos(start(t)+r.lo)}%;width:${pos(r.hi-r.lo)}%"></i><b style="left:${pos(start(t)+r.下单)}%"></b><em style="left:${pos(1440)}%"></em></span><span>${stamp(day,t,r.下单)}</span></button>`).join('')+
   `<p class="guide">客服参考　${delta.sensitive?'当前时段上门时间波动较大，需先向网点确认班次。':''}您这笔寄件预计在 ${time(x.lo)} 至 ${time(x.hi)} 上门。如到时仍未接到联系，请告知客服核实派单情况。</p>`;
   all('[data-slot]').forEach(b=>b.onclick=()=>{$('svHour').value=b.dataset.slot;run()})
  }
@@ -404,12 +566,12 @@ function manual(){
 function verdict(a){
  const tail=a.filter(x=>x.y>1440),late=a.filter(x=>x.y>x.hi),early=a.filter(x=>x.y<x.lo);
  return `<section class="panel prose"><h2>每单平均少错 ${fmt(mae(a,'基线')-mae(a))} 分钟</h2>
- <p>同一批 ${a.length} 单，比较预测与实际相差多少分钟，忽略早晚方向。条越短越好。</p>
+ <p>${num(a.length)} 单 · 平均绝对误差（分钟），越短越好</p>
  ${['基线','旧下单','无地址','下单'].map((k,i)=>`<div class="metricRow"><span>${['品牌 × 小时','初版树模型','去掉地址与区','局部历史＋树'][i]}</span>${bar(mae(a,k)/Math.max(...['基线','旧下单','无地址','下单'].map(j=>mae(a,j))),i===3?teal:slate)}<b>${fmt(mae(a,k))}</b></div>`).join('')}
- <p>按时间距离、近期程度、同区与同址关系加权，取相似等待中位数的 90% 与 CatBoost 估计的 10%。临近 17 时降低跨界记录权重，让模型区分当日与次日揽收。分界来自样本观察。</p>
- <p>等待超过一天的 ${tail.length} 单贡献了 ${pct(tail.reduce((s,r)=>s+r.error,0)/(mae(a)*a.length))} 的绝对误差。少数大偏差会显著抬高均方根误差。P90 表示约九成订单的误差不超过该值。</p>
+ <details><summary>模型构成与长尾误差</summary><p>按时间距离、近期程度、同区与同址关系加权，取相似等待中位数的 90% 与 CatBoost 估计的 10%。临近 17 时降低跨界记录权重，让模型区分当日与次日揽收。分界来自样本观察。</p>
+ <p>等待超过一天的 ${tail.length} 单贡献了 ${pct(tail.reduce((s,r)=>s+r.error,0)/(mae(a)*a.length))} 的绝对误差。少数大偏差会显著抬高均方根误差。P90 表示约九成订单的误差不超过该值。</p></details>
  <button data-late="1">晚于上界 ${late.length} 单 →</button> <button id="early">早于下界 ${early.length} 单 →</button> <button data-go="factor">查看分组原因 →</button>
- <details><summary>为什么选择融合模型？查看全期算法对照</summary>
+ <details><summary>全期算法对照与选择依据</summary>
  ${table('方案 MAE RMSE P90',bench.point.map(r=>['',[r.name,...['mae','rmse','p90'].map(k=>fmt(r.metrics[k]))]]))}<p>在 6—7 月已完成的 778 条记录中，树权重从 10% 提高到 30%，平均绝对误差从 161.65 降至 160.77 分钟。但 8—10 月误差反升至 169.46 分钟，保留 10%。各方案采用相同回测月份，但输入和历史处理也有差异。结果支持整套方案，无法单独归因于算法。</p></details></section>`
 }
 
@@ -430,7 +592,7 @@ function showCutoff(){
  ${table('月初快照 当月订单 下单时无同址 下单时有同址',rows.map(([label,all,none,some])=>['',[label,all.length,none.length,some.length]]))}
  <p>本月 ${batch.length} 笔订单中，${rows[0][1].length} 笔的地址在月初尚无完成记录。其中 ${rows[0][3].length} 笔在下单前已积累同址参照。月初已有记录的地址中，另有 ${rows[1][2].length} 笔因前一天的履约信息尚未纳入而缺少参照。</p>
  <p class="guide">例如 9 月 10 日下单时，树模型使用 9 月 1 日零点前完成的数据，局部历史可用到 9 月 8 日结束。业务因子中的新老地址按局部历史划分。两个口径都不会使用该笔订单的取件结果。</p>
- <button id="coldReview">查看本月下单时无同址历史的 ${rows[0][2].length+rows[1][2].length} 笔订单 →</button>`;
+ <button id="coldReview">查看无同址历史的 ${rows[0][2].length+rows[1][2].length} 笔订单 →</button>`;
  $('coldReview').onclick=()=>{month=m;inspect({地址状态:'新地址'})};
 }
 
@@ -513,7 +675,7 @@ function supportView(x,brand,day,zone,h,split){
  const midnight=1440-(+h.slice(0,2)*60 + +h.slice(3));
  const cross=x.lo>=midnight?'窗口从次日或更晚开始，今天有寄出要求时建议先确认末班。':x.hi>=midnight?'窗口横跨午夜，请把次日揽件的可能性一并告知寄件人。':'预计窗口在当日结束，超过上界仍未取件时建议联系网点。';
  const scope=matched?matched[0]:'',a=matched?matched[1]:[];
- return `<h2>这次预估有多少依据？</h2>
+ return `<h2>历史参照</h2>
  <p>${cross} 预计窗口宽 ${duration(x.hi-x.lo)}。</p>
  <div class="supportLine"><span>同址历史</span><b>${x.n} 组</b><span>同区同品牌</span><b>${x.near} 组</b></div>
  <p>${x.near?'同区同品牌记录占相似历史总权重的 '+pct(x.share)+'。':'没有同区同品牌记录，估计依赖其他区域或品牌，建议先核实。'}两类记录可能重叠。权重表示模型参考程度。</p>
@@ -534,7 +696,7 @@ function transferView(){
 
 function shifts(){
  return `<section class="panel prose" id="shifts">
- ${titled('哪个班次最需要复核？','按符合条件的异常笔数排序。点选一行的数量，核对具体订单。')}
+ ${titled('异常排查','点异常笔数查看订单')}
  <div class="shiftControls">
  <label>分组 ${sel('shiftDim',['网点','品牌','区','时段'].map(k=>[k,k==='区'?'区域':k]),'网点')}</label>
  <label>样本范围 ${sel('shiftSpan',[['','全天'],['傍晚','16—18 时'],['其他','其他时段']],'')}</label>
@@ -555,7 +717,7 @@ function reviewShift(){
  const label=key=>k==='时段'?key+' 时':key;
  box.innerHTML=`<p><b>${label(top.key)}</b> 有 ${top.bad.length} 笔，占所选范围全部 ${total} 笔此类记录的 ${pct(top.bad.length/total)}。${action}</p>
  ${table('分组 订单 目标异常 组内占比 平均绝对误差/分 实际跨日率',counts.slice(0,8).map(({key,v,bad},i)=>['',[label(key),v.length,bad.length?`<button class="link" data-review="${i}">${bad.length} 笔 →</button>`:'0',pct(bad.length/v.length),fmt(mae(v)),pct(mean(v,x=>x.next))]]))}
- <p class="guide">最多列出八组。分母使用选定月份及时段内的全部同类异常，含未达到组内门槛的小组。傍晚按 16:00 至 18:59 下单划分。这里的批次由时间近似，实际班表未知。</p>`;
+ <p class="guide">列出前八组。占比按所选时段全部同类异常计算，含未达门槛的组。</p>`;
  all('[data-review]').forEach(b=>b.onclick=()=>inspect({[k]:counts[b.dataset.review].key,下单分段:span,[reason]:kind},kind==='超时'?'超出上界最多':kind==='提前'?'误差最大':'等待最久'))
 }
 
@@ -586,7 +748,7 @@ function carrierComparison(day,hour,brand,zone,key,split){
  const extent=Math.max(1440,Math.ceil(Math.max(...reps.map(r=>r.hi))/360)*360);
  const now=+hour.slice(0,2)*60 + +hour.slice(3),midnight=1440-now;
  const ratio=n=>100*n/extent;
- return `<details id="carrierPanel"><summary>同一地点、同一下单时间，换个品牌会怎样？</summary>
+ return `<details id="carrierPanel"><summary>对比快递品牌</summary>
  <p>固定 ${day} ${hour} · ${zone} / ${key||'仅按区域'}。横轴从下单起算，虚线为当晚午夜。点击品牌查看对应试算。</p>
  <div class="carrierHead"><span>品牌</span><span>等待 0 至 ${extent/60} 小时</span><span>预计上门</span></div>
  ${reps.map(r=>`<button class="timeRow ${r.code===brand?'selected':''}" data-use-brand="${r.code}" aria-pressed="${r.code===brand}">
@@ -783,7 +945,7 @@ const incrementStore = (() => {
     <div class="incButtons"><button class="primary" id="incCommit">提交${mock?'演示':''}批次 · ${accepted.length} 组</button><button id="incCancel">放弃预览</button></div>`
   }
   function ledger(){
-    if(!rows.length)return '<p>当前使用基础历史。可先预览合成样例，提交后前往上门预测核对，再回到本页撤销。</p>';
+    if(!rows.length)return '<p>尚未添加记录。可先用合成样例试算。</p>';
     const last=batches.at(-1).items;
     return `<p>最近一批新增 ${last.length} 组，首组自 ${eligibleDay(last[0])} 可用，${eligibleDay(last.at(-1))} 起整批可用。</p>
     <div class="incButtons"><button class="primary" id="incTry">带入上门预测 ${icon('arrow')}</button><button id="incUndo">撤销最近一批</button>
@@ -798,7 +960,7 @@ const incrementStore = (() => {
       <button id="incExample" class="primary" ${count&&!demo()?'disabled':''}>预览合成样例</button>
       <button id="incChoose" ${demo()?'disabled':''}>读取 CSV</button><input type="file" accept=".csv,text/csv" id="incFile" hidden>
       <button id="incTemplate">下载空白模板</button></div>
-      <p class="incNote">仅接收已完成的去标识化记录。日期范围为 2026-11-03 至 2026-12-31。样例与文件分开试算，切换来源前请先撤销或清空当前增量。</p>
+      <p class="incNote">仅限 2026-11-03 至 12-31 已完成的匿名订单。切换来源前请清空增量。</p>
       <details><summary>文件格式、重复处理与时间边界</summary>
       <p>请使用 UTF-8 编码，表头与模板保持一致。下例为虚构格式。地址与品牌须使用页面已有编号，地址自动关联区域。每次及累计最多 2,000 行有效记录，文件不超过 256 KiB。</p>
       <pre>${header}\n${example[0]}</pre>
@@ -810,7 +972,7 @@ const incrementStore = (() => {
       <div class="paneltop"><h2>当前历史 · ${num(pool.length)} 组基础记录</h2><b id="incActive">${demo()?'合成演示 · ':''}${batches.length} 批新增 · ${count} 组</b></div>
       <div id="incFeedback" role="status">${esc(flash)}</div>
       ${ledger()}
-      <p class="incNote">上门预测按下单日期检索新增记录。树模型和校准参数保持不变，预测改善需另外检验。未另存的更改会在刷新或关闭页面时消失。</p>
+      <p class="incNote">试算只更新历史池。刷新会丢失未保存批次。</p>
       <div id="incrementLocal"></div></section>`,false);
     function refreshDraft(){
       $('incPreview').hidden=!draft;
@@ -886,7 +1048,7 @@ function mountPickupDialog(){
  const button=(host,label,click,klass)=>{
    const b=make(host,'button',label,klass);b.type='button';b.onclick=click;return b
  };
- panel.querySelector('summary span').textContent='可以接着问“换成 B002 呢？”';
+ panel.querySelector('summary span').textContent='例如“18 点前上门，最晚几点下单？”';
  panel.querySelector('p').textContent='试算只在本机完成。“今天”按表单日期计算。请用页面编号，不要输入个人信息。';
  input.placeholder='例如 18:00 前取件，最晚几点下单？';
  const keys=panel.querySelector('.keys');
@@ -1312,9 +1474,9 @@ function evidenceView(a){
  <button id="reviewDate">逐单看日期错判 →</button></details></section>`
 }
 function riskDesk(){
- return `<section class="panel prose" id="riskDesk"><div class="bar"><h2>下单时，哪些订单值得先核实？</h2>
+ return `<section class="panel prose" id="riskDesk"><div class="bar"><h2>大偏差预警</h2>
  <label>历史提醒比例　${sel('riskBudget',[[0,'10%'],[1,'20%'],[2,'30%']],'1','历史提醒比例')}</label></div>
- <p>把预计与实际相差超过 6 小时定义为大偏差。每月用月初前已完成记录设定提醒线，按相似订单的分歧程度排序。比例用于设定历史分位数，实际提醒量随月份变化。</p>
+ <p>大偏差指误差超过 6 小时。提醒线按上月末前的历史设定，实际提醒量会变化。</p>
  <div id="riskImpact" aria-live="polite"></div></section>`
 }
 function wireRiskDesk(){
@@ -1327,7 +1489,7 @@ function wireRiskDesk(){
    });
    $('riskImpact').innerHTML=`<p class="callout">8—10 月共 ${t.n} 单。若核查 <b>${t.flag}</b> 单，可找到 ${t.big} 笔大偏差中的 <b>${t.caught}</b> 笔，仍漏掉 ${rest} 笔。每核查 100 单约有 ${Math.round(100*t.precision)} 单为大偏差。</p>
    ${[['相似历史分歧',t.caught],['同量随机期望',t.random]].map(([s,n])=>`<div class="metricRow"><span>${s}</span>${bar(n/t.big,s.startsWith('同')?slate:teal)}<b>${fmt(n)}</b></div>`).join('')}
-   <p class="guide">条形表示捕获数占全部大偏差的比例。随机值为同样工作量下的数学期望。历史分位差对照提醒 ${t.baseFlag} 笔，捕获 ${t.baseCaught} 笔，两种方法的实际工作量不同。${i===0?'核查名额紧张时，原分位差方法捕获更多，可优先沿用。':''}</p>
+   <p class="guide">历史分位差对照提醒 ${t.baseFlag} 笔，捕获 ${t.baseCaught} 笔，两种方法的实际工作量不同。${i===0?'核查名额紧张时，原分位差方法捕获更多，可优先沿用。':''}</p>
    <div class="incButtons"><button id="alertCases">查看命中 ${t.caught} 单</button><button id="missCases">复盘漏报 ${rest} 单</button></div>
    <details><summary>看逐月变化和三种预警方法</summary>
    ${table('月份 提醒线 提醒数 命中数 查准率 召回率',monthly)}
@@ -1360,11 +1522,14 @@ const icons={
  up:'M3 17l7-7 4 4 7-8M16 6h5v5', back:'M21 12H4M10 6l-6 6 6 6'
 };
 function icon(k){return `<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[k]||icons.file}"/></svg>`}
-const pages={service:'上门预测',clock:'时段试算',home:'履约总览',orders:'订单回放',location:'网点诊断',decision:'运力决策',audit:'数据治理',factor:'业务因子',lab:'模型验证',records:'数据全览',increment:'增量更新',manual:'复现与合规'};
-
-$('nav').innerHTML=Object.entries(pages).map(([k,v],i)=>({0:'01　寄件',2:'02　运营',6:'03　方法与数据'}[i]?'<div class="group">'+({0:'01　寄件',2:'02　运营',6:'03　方法与数据'}[i])+'</div>':'')+`<button data-go="${k}">${icon(k)}${v}</button>`).join('');
+const pages={service:'上门预测',clock:'场景试算',orders:'订单回放',home:'数据总览',records:'历史明细',audit:'数据治理',factor:'业务因子',lab:'模型验证',location:'网点诊断',decision:'运力决策',increment:'增量更新',manual:'使用与合规'};
+// Child views keep their own controls and history. The primary navigation stays task-based.
+const sections={service:['service','clock'],orders:['orders'],home:['home','records','audit','factor','lab'],location:['location','decision'],increment:['increment']};
+const parentOf=key=>Object.keys(sections).find(k=>sections[k].includes(key));
+const captions={service:'单票预测',home:'履约概况',location:'网点排查'};
+$('nav').innerHTML=Object.keys(sections).map(k=>`<button data-go="${k}">${icon(k)}${pages[k]}</button>`).join('');
 $('mode').innerHTML='<i class="dot"></i>离线计算';
-$('report').textContent='使用与合规';
+$('report').textContent='说明与合规';
 $('report').onclick=e=>{e.preventDefault();go('manual')};
 $('report').insertAdjacentHTML('afterbegin',icon('file'));
 $('expand').innerHTML=icon('expand');
@@ -1393,12 +1558,28 @@ const titled=(title,sub='',action='')=>`<div class="paneltop"><div><h2>${title}<
 const legend=pairs=>`<div class="legend">${pairs.map(([c,t])=>`<span><i style="--c:${c}"></i>${t}</span>`).join('')}</div>`;
 const table=(head,body)=>`<div class="scroll" tabindex="0" aria-label="数据表，窄屏可横向滚动"><table><thead><tr>${head.split(' ').map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${body.map(([props,td])=>`<tr ${props}>${td.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 function frame(sub,content,withMonth=true){
-  $('crumb').innerHTML=trail.length?`<button id="backView" aria-label="返回上一页">← ${pages[trail.at(-1).view]}</button><span>/</span><b>${pages[view]}</b>`:`揽件运营台<span>/</span><b>${pages[view]}</b>`;
+  const section=parentOf(view), children=sections[section]||[];
+  const parent=section||view;
+  const back=trail.length?`<button id="backView" title="返回${pages[trail.at(-1).view]}" aria-label="返回上一页">←</button>`:'';
+  const secondary=children.length>1?`<div class="subnav" role="group" aria-label="${pages[parent]}功能">${children.map(k=>`<button data-go="${k}" aria-pressed="${view===k}">${captions[k]||pages[k]}</button>`).join('')}</div>`:'';
+  all('nav button').forEach(b=>{
+    const on=b.dataset.go===section;
+    b.classList.toggle('active',on);
+    if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')
+  });
+  $('main').dataset.view=view;
+  $('main').innerHTML=`<div class="head"><div class="sectionTitle">${back}<h1>${pages[parent]}</h1>${secondary}</div>${withMonth?sw('month',[['','全部回测月'],['2026-08','8 月'],['2026-09','9 月'],['2026-10','10 月']],month):''}</div><div class="stack">${content}</div>`;
   if($('backView'))$('backView').onclick=returnView;
-  all('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.go===view);if(b.dataset.go===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  const active=document.querySelector('nav .active');
-  if(active&&innerWidth<=650)$('nav').scrollLeft=active.offsetLeft-($('nav').clientWidth-active.offsetWidth)/2;
-  $('main').innerHTML=`<div class="head"><div><h1>${pages[view]}</h1><p>${sub}</p></div>${withMonth?sw('month',[['','全部回测月'],['2026-08','8 月'],['2026-09','9 月'],['2026-10','10 月']],month):''}</div><div class="stack">${content}</div>`;
+}
+// Keep tables, forms and event handlers alive when folding supporting evidence.
+function foldPanels(start,labels){
+ const panels=all('main .stack > *').slice(start);
+ labels.forEach((title,i)=>{
+   const node=panels[i];if(!node||!title)return;
+   const fold=document.createElement('details'),summary=document.createElement('summary');
+   fold.className='fold';summary.textContent=title;
+   node.before(fold);fold.append(summary,node)
+ });
 }
 const trail=[];
 function remember(){
@@ -1406,7 +1587,7 @@ function remember(){
  for(const id of ['svBrand','svDistrict','svAddr','svDate','svHour','lookup','windowMode','factor','traceSelect','auditMonth','shiftDim','shiftSpan','shiftKind','shiftMin','riskBudget','case','date','hour','risk']){
    if($(id))saved[id]=$(id).value
  }
- return {view,month,filters:{...filters},sort,page,y:scrollY,saved}
+ return {plots:$('togglePlot')?.getAttribute('aria-expanded')==='true',folds:all('main details').map(d=>d.open),view,month,filters:{...filters},sort,page,y:scrollY,saved}
 }
 function returnView(){
  const last=trail.pop(); if(!last)return;
@@ -1418,6 +1599,8 @@ function returnView(){
    if(id==='lookup'&&!value)continue;
    e.dispatchEvent(new Event(['risk','lookup'].includes(id)?'input':'change',{bubbles:true}))
  }
+ if(last.plots&&$('togglePlot')?.getAttribute('aria-expanded')==='false')$('togglePlot').click();
+ all('main details').forEach((d,i)=>{if(i<last.folds.length)d.open=last.folds[i]});
  window.scrollTo(0,last.y);
 }
 function go(k,keep=false){
@@ -1440,8 +1623,8 @@ function inspect(f,sortBy='误差最大'){
   filters=f;sort=sortBy;page=0;view='orders';render();window.scrollTo(0,0);
 }
 function spark(series,c,i){
-  let low=Math.min(...series),diff=Math.max(1,Math.max(...series)-low);
-  const points=series.map((v,j)=>[j*88/(series.length-1)+1,32-(v-low)*27]);
+  let low=Math.min(...series),diff=Math.max(1e-9,Math.max(...series)-low);
+  const points=series.map((v,j)=>[j*88/(series.length-1)+1,32-(v-low)*27/diff]);
   let path='M'+points.join(' L');
   return `<svg viewBox="0 0 93 38" aria-hidden="true"><defs><linearGradient id="l${i}" x2="0" y2="1"><stop stop-color="${c}" stop-opacity=".19"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${path}V38H0Z" fill="url(#l${i})"/><path d="${path}" fill="none" stroke="${c}" stroke-width="1.9" stroke-linejoin="round"/><circle cx="89" cy="${points.at(-1)[1]}" r="2.6" fill="${c}"/></svg>`
 }
@@ -1491,10 +1674,10 @@ function home(){
   <button data-go="clock">对比下单时间 ${icon('arrow')}</button></div>
   ${stats(a)}
   <div class="two">${linePanel()}
-  <section class="panel">${titled('网点排查','按晚于上界的记录数排序',`<button class="link" data-go="location">全部网点 ${icon('arrow')}</button>`)}
+  <section class="panel">${titled('网点排查','按晚到笔数排序',`<button class="link" data-go="location">全部网点 ${icon('arrow')}</button>`)}
   <div class="bar sub"><span>网点编号</span><span>晚于上界 / 总量</span></div>
   ${rank.map(([k,n,total])=>`<button class="rank" data-site="${k}" data-tip="${k} · 晚于上界 ${pct(n/total)}"><strong>${k}</strong>${bar(n/Math.max(1,rank[0][1]),'#358782')}<span>${n} <small>/ ${total}</small></span></button>`).join('')}
-  <div class="guide">仅列出不少于 10 条记录的网点。超出模型上界与违反服务承诺是两个不同的判断。</div></section></div>
+  <div class="guide">至少 10 单。晚于预测上界不等于违约。</div></section></div>
   <section class="panel">${titled('待复核记录','按超出预测上界的时长排序 · 选择任一条查看原因',`<button class="link" data-late="1">查看明细 ${icon('arrow')}</button>`)}${orderTable(a.filter(x=>x.异常==='超时').sort((x,y)=>(y.y-y.hi)-(x.y-x.hi)).slice(0,5))}</section>`);
   lineChart(a)
 }
@@ -1508,17 +1691,33 @@ function filtered(){
 }
 function orders(){
   const a=filtered();
+  const plotting=$('togglePlot')?.getAttribute('aria-expanded')==='true';
   const controls=dimensions.map(k=>{
     const opts=[...new Set(data.map(x=>x[k]))].sort().map(x=>[x,k==='时段'?x+' 时':status(x)]);
     return `<label>${({区:'区域',高峰:'峰谷',异常:'时段判定',负荷:'网点近周量',质量:'地址质量'})[k]||k}${sel(k,[['','全部'],...opts],filters[k],k)}</label>`
   });
   if(filters.pair!=null)controls.unshift('<button id="cancelPair">'+pad(filters.pair)+' – '+pad(filters.pair+1)+' 时 ×</button>');
   const more=dimensions.slice(6).some(k=>filters[k])||$('more')?.open;
-  frame('点开任一记录，可查看预测窗口、实际取件时间和模型解释。',`<section class="panel filters" id="filters">${controls.slice(0,6).join('')}<button id="clear">重置</button><details id="more" ${more?'open':''}><summary>更多条件</summary><div class="filters">${controls.slice(6).join('')}</div></details></section>`+
-    (!a.length?'<section class="empty panel">没有记录同时满足这些条件，请重置筛选。</section>':stats(a)+`<div class="two even">
+  frame('',`<section class="panel filters" id="filters">${controls.slice(0,6).join('')}<button id="clear">重置</button><details id="more" ${more?'open':''}><summary>更多条件</summary><div class="filters">${controls.slice(6).join('')}</div></details></section>`+
+    (!a.length?'<section class="empty panel">没有记录同时满足这些条件，请重置筛选。</section>':`<div class="two even">
     <section class="panel">${titled('实际与预测对照','横轴为实际等待，纵轴为预测等待 · 单位为小时') }${legend([[teal,'区间内'],[orange,'晚于上界'],['#6585b1','早于下界'],[slate,'虚线为误差 0']])}<label class="plotSwitch"><input type="checkbox" id="zoomPlot"> 放大 24 小时内的记录</label><div id="scatter" class="plot"></div><p class="guide" id="plotTotal"></p></section>
     <section class="panel">${titled('绝对误差分布','下单预测与实际等待之差的绝对值')}<div id="hist"></div></section></div>
-    <section class="panel">${titled('记录明细',`${num(a.length)} 条 · 编号仅用于本次回放`,sel('sort',['下单时间','误差最大','超出上界最多','等待最久'].map(x=>[x,x]),sort,'排序方式'))}<div id="orders"></div></section>`));
+    <section class="panel">${titled(`${num(a.length)} 笔订单`,`平均误差 ${fmt(mae(a))} 分钟 · 窗口命中 ${pct(cover(a))} · 晚到 ${a.filter(r=>r.异常==='超时').length} 笔`,sel('sort',['下单时间','误差最大','超出上界最多','等待最久'].map(x=>[x,x]),sort,'排序方式'))}<div id="orders"></div></section>`));
+  if(a.length){
+
+    const charts=$('scatter').closest('.two'),records=$('orders').closest('section');
+    $('orders').before(charts);
+    const summary=document.createElement('button');summary.className='link';summary.id='togglePlot';
+    summary.textContent=plotting?'收起图表':'误差图表';
+    records.querySelector('.paneltop').insertBefore(summary,$('sort'));
+    charts.id='orderPlots';charts.hidden=!plotting;
+    summary.setAttribute('aria-controls','orderPlots');summary.setAttribute('aria-expanded',String(plotting));
+    summary.onclick=()=>{
+      charts.hidden=!charts.hidden;summary.setAttribute('aria-expanded',String(!charts.hidden));
+      summary.textContent=charts.hidden?'误差图表':'收起图表';
+      if(!charts.hidden)scatter(a)
+    }
+  }
   if($('cancelPair'))$('cancelPair').onclick=()=>{delete filters.pair;page=0;orders()};
   all('#filters select').forEach(e=>e.onchange=()=>{filters[e.id]=e.value;if(e.id==='时段')delete filters.pair;page=0;orders()});
   $('clear').onclick=()=>{filters={};month='';sort='下单时间';page=0;orders()};
@@ -1587,15 +1786,16 @@ function sites(){
     const set=v.filter(x=>+x.时段>=i&&+x.时段<i+2);
     let late=set.filter(x=>x.异常==='超时').length,rate=late/set.length;
     return set.length?`<button data-dive="${k}" data-pair="${i}" style="background:rgba(220,123,38,${.06+rate*.85});color:${rate>.87?'#321500':'#20323b'}" data-tip="${k} · ${pad(i)}–${pad(i+1)} 时&#10;晚于上界 ${late} / ${set.length} · ${pct(rate)}">${late}/${set.length}</button>`:'<button disabled>·</button>'
-  }).join('')).join('')}</div></div><p class="guide">格内为晚于上界条数 / 记录数。颜色越深比例越高，仅展示前八组。空格表示没有记录。</p>
-  ${pick?`<div class="subnote" style="margin-top:18px">${pick.k} 有 ${pick.n} 条记录，${pct(pick.late)} 晚于上界，${pct(pick.next)} 跨日。先查晚间订单是否集中在同一班次，再排查次日首班积压。小样本比例波动较大，不能直接评价员工。</div>`:''}
+  }).join('')).join('')}</div></div><p class="guide">格内为晚于上界条数 / 记录数。深色代表高占比，仅展示前八组。</p>
+  ${pick?`<div class="subnote" style="margin-top:18px">${pick.k} 有 ${pick.n} 条记录，${pct(pick.late)} 晚于上界，${pct(pick.next)} 跨日。建议核对晚班及次日首班积压。</div>`:''}
   </section><section class="panel">${titled('分组明细','按晚于上界比例降序，时长单位为分钟。超过八组可在表内滚动。')}
   ${rows.length?table('分组 样本 平均等待 中位等待 绝对误差均值 跨日比例 早于下界 晚于上界 回放',rows.map(({k,v,n,late,early,err,next})=>['',[k,n,fmt(mean(v,x=>x.y)),fmt(med(v.map(x=>x.y))),fmt(err),pct(next),pct(early),pct(late),`<button class="link" data-dive="${k}">明细</button>`]])):'没有达到门槛的分组，请降低最少记录数。'}</section>
   <section class="panel">${titled('核查工作量试算','假设达到预测上界仍未揽件时触发核查，按当前月份全部记录测算。')}
-  <div class="row">每条核查耗时 <input type="range" id="cost" min="1" max="10" value="2" aria-label="核查分钟"> <b id="budget"></b></div><p class="guide">仅用于估算排班工作量。结果不包含干预效果或实际人力节省。</p></section>`);
+  <div class="row">单次核查 <input type="range" id="cost" min="1" max="10" value="2" aria-label="核查分钟"> <b id="budget"></b></div><p class="guide">仅用于估算排班工作量。结果不包含干预效果或实际人力节省。</p></section>`);
   const heat=$('shifts').nextElementSibling;
   heat.nextElementSibling.classList.add('siteList');
   all('#shifts select').forEach(s=>s.onchange=reviewShift);
+  foldPanels(2,['分组明细','核查工作量试算']);
   reviewShift();
   $('minimum').onchange=e=>{siteThreshold=Number(e.target.value);sites()};
   $('cost').oninput=()=>{let n=a.filter(x=>x.异常==='超时').length;$('budget').textContent=$('cost').value+' 分钟 × '+n+' 条 = '+duration(n*Number($('cost').value))};
@@ -1621,6 +1821,9 @@ function lab(){
   <p class="callout">${b.days} 个下单日中，模型有 <b class="good">${b.day_wins} 天</b>的绝对误差均值低于品牌时段基线。按日重抽样，改善的 95% 区间为 <b>${fmt(b.ci_low)} 至 ${fmt(b.ci_high)} 分钟</b>。按连续七天循环抽样，该区间为 ${fmt(b.block_low)} 至 ${fmt(b.block_high)} 分钟。</p>
   <div class="subnote">按品牌、地址键和下单秒合并为 ${num(b.groups)} 个下单组，组内先求平均误差，再按组等权。此时基线为 ${fmt(b.per_group_base)} 分钟，模型为 ${fmt(b.per_group_mae)} 分钟。该分组只能近似处理同批寄件。</div>
   <p class="guide">重抽样衡量本批回放中误差差值的不确定性。选题和研发阶段已查看全部月份，不构成外部盲测。</p></section>`)
+  foldPanels(1,['历史更新与日期错判','跨公司迁移与冷启动','窗口校准和参数选择','品牌、区域、网点与地址留出','预测方法对照','窗口命中与新地址表现','重抽样与稳定性']);
+  const appendix=document.createElement('div');appendix.className='appendix';
+  appendix.append(...all('.stack > details.fold'));document.querySelector('.stack').append(appendix);
   wireTransferStudy();
   $('reviewDate').onclick=()=>inspect({日期判断:'日期错判'});
   $("early").onclick=()=>inspect({异常:"提前"})
@@ -1662,6 +1865,7 @@ function decision(){
     <section class="panel">${titled('决策建议','按证据强度排序')}
     <p class="callout">先查高负荷且晚于上界率超过 20% 的网点；再查新地址订单的服务范围；最后才调整模型阈值。</p>
     <p class="guide">回放不估计干预效果。上线应先影子运行，再按周轮换试验，记录咨询量、改约率和投诉率。</p></section></div>`,false);
+  foldPanels(1,['近周负荷分层',null,'核查工作量与排班建议']);
   wireRiskDesk();
   $('risk').oninput=()=>{
     const t=Number($('risk').value),rows=top.filter(x=>x.risk_score>=t);
@@ -1673,14 +1877,14 @@ function decision(){
 function simulate(){
   const opts=simulations.items.map((x,i)=>[String(i),x.label]);
 
-  frame('固定脱敏地址和品牌，比较同一天不同下单时间的预计揽件窗口。',`
+  frame('',`
     <div class="two even"><section class="panel">${titled('下单条件','浏览器离线计算，可指定分钟。')}
     <form id="sim" class="input"><label>样本地址 · 品牌 · 场景${sel('case',opts,'0')}</label>
     <label>试算日期<input type="date" value="2026-10-20" min="2026-10-01" max="2026-10-31" id="date" required></label>
     <label>下单时刻<input id="hour" type="time" value="16:00" required></label>
     <button class="primary" id="calculate">试算揽件时间 ${icon('arrow')}</button></form></section>
     <section class="result" id="eta" aria-live="polite"></section></div>
-    <section class="panel">${titled('同一地址，改一个小时会怎样','点选下单时刻查看不同的估计。浅色条表示预测窗口，圆点为预计时刻。')}
+    <section class="panel">${titled('分时上门窗口','点选下单时刻查看不同的估计。浅色条表示预测窗口，圆点为预计时刻。')}
     <div id="timeline"></div><div class="guide">模型根据历史样本推算，不能由此认定更改下单时间一定能缩短等待。17 时附近的变化不等于网点正式截单时间。</div></section>
     <div class="two even"><section class="panel" id="explain"></section>
     <section class="panel">${titled('客服参考','使用时应先核对预约时段和服务范围。')}<p id="reply" class="subnote"></p><hr>
