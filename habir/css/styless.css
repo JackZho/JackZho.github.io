@@ -532,6 +532,17 @@ body {
 	vertical-align:middle;
 }
 
+/* 小屏上让两个按钮的中心分别对齐左右半屏，避免遮挡点击区域。 */
+@media (max-width: 720px) {
+	.button-style1 { transform: translateX(-50%); }
+	.button-style2 { transform: translateX(50%); }
+	.link1, .link2 {
+		box-sizing: border-box;
+		width: min(43vw, 170px);
+		font-size: min(5vw, 23px);
+	}
+}
+
 /* a.lk1:hover {
 	color:#79a8ae;
 	transition:all 0.5s;

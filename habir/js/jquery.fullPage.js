@@ -680,8 +680,14 @@
 		* This way, the touchstart and the touch moves shows an small difference between them which is the
 		* used one to determine the direction.
 		*/
+		// Hybrid devices also send pointer events for ordinary mouse movement.
+		function isMousePointer(e){
+			return e.pointerType === 'mouse' || e.pointerType === 4;
+		}
+
 		function touchMoveHandler(event){
 			var e = event.originalEvent;
+			if (isMousePointer(e)) return;
 
 			// additional: if one of the normalScrollElements isn't within options.normalScrollElementTouchThreshold hops up the DOM chain
 			if (!checkParentForNormalScrollElement(event.target)) {
@@ -757,6 +763,7 @@
 
 		function touchStartHandler(event){
 			var e = event.originalEvent;
+			if (isMousePointer(e)) return;
 
 			var touchEvents = getEventsPage(e);
 			touchStartY = touchEvents['y'];
