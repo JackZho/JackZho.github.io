@@ -37,8 +37,8 @@ window.SITE_CONFIG = {
   sites: [
     {
       id: "fireworks",
-      title: "送给吴冰研的烟花",
-      desc: "Canvas 手写烟花秀，点一下夜空就炸开一朵，光点拖着尾巴散落。",
+      title: "为你放一场烟花",
+      desc: "点一下夜空就炸开一朵，光点拖着尾巴散落，点开就能玩。",
       href: "fireworks/index.html",
       tags: ["互动", "视觉"],
       icon: "🎆",
